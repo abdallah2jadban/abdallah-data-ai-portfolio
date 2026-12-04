@@ -1,0 +1,14 @@
+-- Power BI / DAX measures. Table name: CleanTransactions
+Revenue = SUM ( CleanTransactions[Revenue] )
+Units = SUM ( CleanTransactions[Quantity] )
+Orders = DISTINCTCOUNT ( CleanTransactions[InvoiceNo] )
+Customers = DISTINCTCOUNT ( CleanTransactions[CustomerID] )
+Average Order Value = DIVIDE ( [Revenue], [Orders] )
+Revenue YoY % =
+VAR PreviousYearRevenue = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+RETURN DIVIDE ( [Revenue] - PreviousYearRevenue, PreviousYearRevenue )
+Customer Segment =
+VAR CustomerRevenue = CALCULATE ( [Revenue], ALLEXCEPT ( CleanTransactions, CleanTransactions[CustomerID] ) )
+VAR CumRevenue = CALCULATE ( [Revenue], FILTER ( ALL ( CleanTransactions[CustomerID] ), [Revenue] >= CustomerRevenue ) )
+VAR Share = DIVIDE ( CumRevenue, CALCULATE ( [Revenue], ALL ( CleanTransactions[CustomerID] ) ) )
+RETURN SWITCH ( TRUE(), Share <= 0.80, "A", Share <= 0.95, "B", "C" )

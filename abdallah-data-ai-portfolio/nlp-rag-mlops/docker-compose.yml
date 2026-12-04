@@ -1,0 +1,13 @@
+services:
+  rag-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_DOCUMENTS_DIR: data/documents
+      RAG_RETRIEVER: tfidf
+      RAG_GENERATOR: extractive
+      MLFLOW_TRACKING_URI: file:/app/mlruns
+    volumes:
+      - ./mlruns:/app/mlruns
+    restart: unless-stopped

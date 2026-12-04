@@ -1,0 +1,14 @@
+{
+  "name": "sales-analytics-bi",
+  "title": "Sales Analytics & Business Intelligence",
+  "language": ["fr", "en"],
+  "source": {
+    "name": "UCI Online Retail",
+    "url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+    "download_url": "https://archive.ics.uci.edu/static/public/352/online+retail.zip",
+    "license_note": "Dataset public UCI; consulter les conditions de réutilisation de la source."
+  },
+  "pipeline": "download -> clean -> aggregate -> analyze -> export",
+  "abc_segmentation": "customers, based on net revenue contribution",
+  "generated_at": "2026-12-05"
+}

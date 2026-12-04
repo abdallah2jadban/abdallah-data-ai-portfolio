@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.pytest_cache/
+reports/*
+!reports/.gitkeep
+models/*
+!models/README.md
+*.joblib
+*.pkl
